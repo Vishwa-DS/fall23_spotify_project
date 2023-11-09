@@ -1,0 +1,57 @@
+---
+editor: 
+  markdown: 
+    wrap: sentence
+---
+
+## 1. Peer review introduction
+
+Peer review conducted on: Wednesday, November 8 All team members contributed to the peer review process
+
+## 2. Summary
+
+First Question: Does the user/actor workflow address the questions of interest in a reasonable and easy-to-follow manner?
+
+Strengths:
+
+The project plan clearly defines the questions of interests and goals of the project.
+The context of the problem section clearly introduces the topic and the workflow of the plan outlines all the steps the actor will follow like selecting explanatory and response variables, choosing tests, and visualizing data.
+The idea of the general layout provides the user with the information they will need to properly use the app, including documentation on the data and variables that the app will use, and all the necessary inputs to do analysis and visualization.
+
+Gaps and Recommendations:
+
+The plan could benefit from a more detailed guide for the user, especially if they are not familiar with data analysis tools.
+Depending on the intended audience, it may be helpful to include instructions with how to perform each task.
+I was able to follow along as a data science student, but the average user, defined as "someone who is writing environmental policy for the DC government or an environmental advocate looking for quantitative evidence for air pollution in the city," may have trouble understanding the tools.\
+
+It would be good to have a more clear answer to the questions of interest in the workflow.
+For example, how would running the statistical analysis and models show the most prevalent pollutants and their causes?
+Reiterating on the previous point, if the analysis shows a significant variable in the model, it would be good for it to be highlighted to the user so they'll know high significance indicates a main pollutant, as they might not be familiar enough with statistical analysis to interpret the results.
+Consider adding a user-friendly interface in the Shiny app with labeled buttons, fields, and descriptions to guide the user through the process.
+
+Second question: Does the overall layout support the expected user/actor flow and provide useful results.
+
+Strengths: The layout of the app is a good baseline for facilitating both exploratory data analysis and statistical analysis.
+The layout includes both a sidebar panel and a main panel, which will provide a more understandable and user-friendly interface for actors to work with.
+
+Gaps and Recommendations: The overall layout may be too simplistic for the expected user workflow to provide functional quantitative information about environmental pollution in DC.
+In order to address the actor questions of interest, it may be necessary to provide multiple graphs and visualizations for exploratory data analysis beyond faceting.
+It is possible that the layout may benefit from having multiple tabs for different aspects of the user workflow (i.e. one tab for exploratory data analysis, another for statistical analysis).
+In order to implement this app towards aiding local policy making decisions, it may be useful to include a section of the layout that serves as an introduction to the history of climate policy in the DC area.
+Perhaps trends in the data will reflect those policies, and from this users will be able to pull insights on what policies have been successful in the past and can be revitalized to address the climate needs of today.
+Likewise, if possible, it would be good to have the app be able to simplify the results of the analyses and visualizations so that policy makers can more easily understand the results and draw conclusions regarding what policies to enact.
+
+Third Question: Are there features that would improve the ability of the user/actor to answer their questions using the app?
+
+Strengths: The actor's questions in their use case are clear and concise as well as relevant to their project goals.
+The app concept section lays out the Shiny app very well.
+The plans for simple and multivariate linear regression models are well described and will be incredibly useful to answering the actor's proposed questions.
+
+Gaps and Recommendations: I think the app may benefit from more than just the graphs as outputs.
+If the intended audience is policy makers, they may need more assistance understanding the graphs and regression models.
+Even if that just means ensuring the directional flow of the outputs is easy to understand, I think it would benefit the actor and the ability to answer the questions.
+Along with the documentation describing the data, documentation outlining what the results could look like for certain variables and what they say about air pollution could be very helpful, especially to users who do not have a background in data.
+
+## 3. Key Recommendations
+
+Make sure to implement user friendly directions/guidance in the app Provide outputs in the app that will help address the questions of interest more directly Cater the results of the analysis to local policymakers so that the results can help them make informed decisions.
