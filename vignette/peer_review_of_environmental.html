@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.2.269">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>peer_review_of_environmental</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="peer_review_of_environmental_files/libs/clipboard/clipboard.min.js"></script>
+<script src="peer_review_of_environmental_files/libs/quarto-html/quarto.js"></script>
+<script src="peer_review_of_environmental_files/libs/quarto-html/popper.min.js"></script>
+<script src="peer_review_of_environmental_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="peer_review_of_environmental_files/libs/quarto-html/anchor.min.js"></script>
+<link href="peer_review_of_environmental_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="peer_review_of_environmental_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="peer_review_of_environmental_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="peer_review_of_environmental_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="peer_review_of_environmental_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+<section id="peer-review-introduction" class="level2">
+<h2 class="anchored" data-anchor-id="peer-review-introduction">1. Peer review introduction</h2>
+<p>Peer review conducted on: Wednesday, November 8 All team members contributed to the peer review process</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">2. Summary</h2>
+<p>First Question: Does the user/actor workflow address the questions of interest in a reasonable and easy-to-follow manner?</p>
+<p>Strengths:</p>
+<p>The project plan clearly defines the questions of interests and goals of the project. The context of the problem section clearly introduces the topic and the workflow of the plan outlines all the steps the actor will follow like selecting explanatory and response variables, choosing tests, and visualizing data. The idea of the general layout provides the user with the information they will need to properly use the app, including documentation on the data and variables that the app will use, and all the necessary inputs to do analysis and visualization.</p>
+<p>Gaps and Recommendations:</p>
+<p>The plan could benefit from a more detailed guide for the user, especially if they are not familiar with data analysis tools. Depending on the intended audience, it may be helpful to include instructions with how to perform each task. I was able to follow along as a data science student, but the average user, defined as “someone who is writing environmental policy for the DC government or an environmental advocate looking for quantitative evidence for air pollution in the city,” may have trouble understanding the tools.<br>
+</p>
+<p>It would be good to have a more clear answer to the questions of interest in the workflow. For example, how would running the statistical analysis and models show the most prevalent pollutants and their causes? Reiterating on the previous point, if the analysis shows a significant variable in the model, it would be good for it to be highlighted to the user so they’ll know high significance indicates a main pollutant, as they might not be familiar enough with statistical analysis to interpret the results. Consider adding a user-friendly interface in the Shiny app with labeled buttons, fields, and descriptions to guide the user through the process.</p>
+<p>Second question: Does the overall layout support the expected user/actor flow and provide useful results.</p>
+<p>Strengths: The layout of the app is a good baseline for facilitating both exploratory data analysis and statistical analysis. The layout includes both a sidebar panel and a main panel, which will provide a more understandable and user-friendly interface for actors to work with.</p>
+<p>Gaps and Recommendations: The overall layout may be too simplistic for the expected user workflow to provide functional quantitative information about environmental pollution in DC. In order to address the actor questions of interest, it may be necessary to provide multiple graphs and visualizations for exploratory data analysis beyond faceting. It is possible that the layout may benefit from having multiple tabs for different aspects of the user workflow (i.e.&nbsp;one tab for exploratory data analysis, another for statistical analysis). In order to implement this app towards aiding local policy making decisions, it may be useful to include a section of the layout that serves as an introduction to the history of climate policy in the DC area. Perhaps trends in the data will reflect those policies, and from this users will be able to pull insights on what policies have been successful in the past and can be revitalized to address the climate needs of today. Likewise, if possible, it would be good to have the app be able to simplify the results of the analyses and visualizations so that policy makers can more easily understand the results and draw conclusions regarding what policies to enact.</p>
+<p>Third Question: Are there features that would improve the ability of the user/actor to answer their questions using the app?</p>
+<p>Strengths: The actor’s questions in their use case are clear and concise as well as relevant to their project goals. The app concept section lays out the Shiny app very well. The plans for simple and multivariate linear regression models are well described and will be incredibly useful to answering the actor’s proposed questions.</p>
+<p>Gaps and Recommendations: I think the app may benefit from more than just the graphs as outputs. If the intended audience is policy makers, they may need more assistance understanding the graphs and regression models. Even if that just means ensuring the directional flow of the outputs is easy to understand, I think it would benefit the actor and the ability to answer the questions. Along with the documentation describing the data, documentation outlining what the results could look like for certain variables and what they say about air pollution could be very helpful, especially to users who do not have a background in data.</p>
+</section>
+<section id="key-recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="key-recommendations">3. Key Recommendations</h2>
+<p>Make sure to implement user friendly directions/guidance in the app Provide outputs in the app that will help address the questions of interest more directly Cater the results of the analysis to local policymakers so that the results can help them make informed decisions.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+</body></html>
