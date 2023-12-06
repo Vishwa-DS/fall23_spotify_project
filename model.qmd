@@ -193,3 +193,14 @@ recs <- get_recommendations(limit = 20, seed_artists = artist_id, seed_genres = 
 write_csv(artist_audio, "taylor_data.csv")
 ```
 
+
+### Classification Trees
+
+```{r,echo=FALSE}
+library(tree)
+tr <- tree(as.factor(key_mode) ~ danceability + energy + loudness + speechiness + acousticness + instrumentalness + liveness + valence + tempo, data = artist_audio)
+plot(tr)
+text(tr)
+```
+
+ 
