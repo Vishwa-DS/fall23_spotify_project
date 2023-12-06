@@ -198,9 +198,40 @@ write_csv(artist_audio, "taylor_data.csv")
 
 ```{r,echo=FALSE}
 library(tree)
+set.seed(123)
 tr <- tree(as.factor(key_mode) ~ danceability + energy + loudness + speechiness + acousticness + instrumentalness + liveness + valence + tempo, data = artist_audio)
 plot(tr)
 text(tr)
 ```
+
+```{r}
+set.seed(123)
+cv <- cv.tree(tr)
+ 
+plot(cv)
+```
+
+```{r}
+set.seed(123)
+tr_opt <- prune.tree(tr, best = 6)
+summary(tr_opt)
+plot(tr_opt)
+text(tr_opt)
+```
+
+```{r}
+set.seed(123)
+cv_m <- cv.tree(tr, FUN = prune.misclass)
+plot(cv_m)
+```
+
+```{r}
+set.seed(123)
+tr_opt <- prune.tree(tr, best = 12)
+summary(tr_opt)
+plot(tr_opt)
+text(tr_opt)
+```
+
 
  
