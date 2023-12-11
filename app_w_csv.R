@@ -185,8 +185,15 @@ server <- function(input, output, session) {
     reg_tree <- tree(formula, data = song_features)
     
     #plot the tree
-    plot(reg_tree)
-    text(reg_tree)
+    # plot(reg_tree)
+    # text(reg_tree)
+    
+    cv_r <- cv.tree(reg_tree)
+    
+    tr_opt_r <- prune.tree(reg_tree, best = which.min(cv_r$dev))
+    
+    plot(tr_opt_r)
+    text(tr_opt_r)
   })
   
   
