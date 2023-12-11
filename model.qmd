@@ -339,7 +339,10 @@ Lets try to prune the tree based off deviance
 ```{r}
 set.seed(123)
 cv_r <- cv.tree(reg_tree)
- 
+cv_r
+print(which.min(cv_r$dev))
+
+tr_opt_r <- prune.tree(reg_tree, best = 5)
 plot(cv_r)
 ```
 
@@ -347,6 +350,7 @@ plot(cv_r)
 set.seed(123)
 tr_opt_r <- prune.tree(reg_tree, best = 5)
 summary(tr_opt_r)
+tr_opt_r
 plot(tr_opt_r)
 text(tr_opt_r)
 ```
