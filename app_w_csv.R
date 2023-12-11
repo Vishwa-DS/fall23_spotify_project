@@ -148,9 +148,9 @@ server <- function(input, output, session) {
   ## Tab One - Top Tracks
   output$song_table <- renderTable({
     
-    song_table <- song_features %>%
+    song_table <- song_features  |> 
       #filter(artist %in% !!input$artist) %>%
-      select(name, popularity, duration_ms, explicit, album_name) %>%
+      select(track_name, popularity, duration_ms, album_name)  |> 
       arrange(desc(popularity))
     
     song_table
