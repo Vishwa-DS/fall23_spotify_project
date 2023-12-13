@@ -1,0 +1,50 @@
+---
+title: DATA-413/613 Vignette
+author: Vishwa Bhatt, Mina Choudhury, Candy Fung, Mikayla White
+number-sections: true
+toc: false
+code-line-numbers: true
+code-overflow: wrap
+code-link: true
+format:
+  html:
+    toc-depth: 2
+    embed-resources: true
+
+params:
+  solutions: true
+---
+
+## Use Case
+
+Our project will use the Spotify API and Spotify data in order to help music analysts and businesses explore the music data of a given artist. With millions of listeners all over the world and the rise of digital streaming, finding ways to understand what makes songs and artists popular is highly beneficial to any artist or major label. We will be using specific artists' data to find trends in what makes their music popular, allowing for analysts to make business decisions based on those results.
+
+## Required Packages
+
+The app utilizes the following packages, which can all be installed through the install.packages() function in R Studio's terminal: 
+
+-   library(shiny)
+-   library(bslib)
+-   library(thematic)
+-   library(tidyverse)
+-   library(spotifyr)
+-   library(tree)
+
+## Data Source and Structure
+
+Used an API to first access raw data. For app purposes, downloaded it as a csv
+
+## Statistical Analysis Inputs, Controls, and Outputs
+
+The histogram shows the distribution of an artist's popularity. Popularity is measured between 0 and 100. By analyzing the graph, you can see the distribution of an artist's popularity, a helpful metric to learn more about. Use the number of bins slider on the left to change the number of bins to see how that impacts the histogram when viewing for clarity.
+
+A regression decision tree was used as one of the statistical models to predict an artist's popularity as the quantitative response, based on a number of predictors. Use the checkbox options on the left to see how the different variables impact the prediction of popularity. The tree has been programmed to show the optimal level of branches. At each node a variable and threshold predict the next branch, eventually showing the output of popularity.
+
+
+## References
+
+Potila, Tero."Music Analytics: How Data Is Transforming the Music Industry." Hypebot, 1 June 2023. www.hypebot.com/hypebot/2023/06/music-analytics-how-data-is-transforming-the-music-industry.html.
+
+Sciandra, Mariangela and Irene Carola Spera. "A Model-Based Approach to Spotify Data Analysis." PubMed Central. 10 August 2020. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9042099/
+
+Chryssanthacopoulos, James. "Advanced Music Analytics using Machine Learning." Medium, 3 December 2020. https://towardsdatascience.com/advanced-music-analytics-using-machine-learning-f344e4795bbc

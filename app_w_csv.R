@@ -116,9 +116,13 @@ ui <- fluidPage(
                       choices = artist_list,
                       selected = "Taylor Swift"
           ), 
-          checkboxGroupInput("d_c", "Which Variables?", selected = c("danceability", "energy"), choices =c("danceability", "energy", "key", "loudness", "speechiness", "acousticness", "instrumentalness", "liveness", "valence", "tempo", "duration_ms"))
+          sliderInput("bins", "Number of Bins?", value = 30, min = 1, max = 80), 
+          checkboxGroupInput("d_c", "Which Variables?", selected = c("danceability", "energy"), choices =c("danceability", "energy", "key", "loudness", "speechiness", "acousticness", "instrumentalness", "liveness", "valence", "tempo", "duration_ms")) 
         ),
         mainPanel(
+          textOutput("text"),
+          plotOutput("popH"), 
+          textOutput("text2"), 
           plotOutput("models")
         )
       ),
@@ -170,7 +174,16 @@ server <- function(input, output, session) {
   
   
   
-  ## Tab Three - Statisitcal Analysis 
+  ## Tab Three - Statisitcal Analysis
+  
+  output$text <- renderText({"The following histogram shows the distribution of an artist's popularity. Popularity is measured between 0 and 100. By analyzing the graph, you can see the distribution of an artist's popularity, a helpful metric to learn more about. Use the number of bins slider on the left to change the number of bins to see how that impacts the histogram when viewing for clarity."})
+  
+  output$text2 <- renderText({"The following plot is a regression decision tree predicting an artist's popularity as the quantitative response. Use the checkbox options on the left to see how the different variables impact the prediction of popularity. The tree has been programmed to show the optimal level of branches. At each node a variable and threshold predict the next branch, eventually showing the output of popularity."})
+ 
+   output$popH <- renderPlot({
+    plott <- ggplot(song_features, aes(x=popularity)) + geom_histogram(bins = input$bins)
+    plott
+  })
   
   output$models <- renderPlot({
     selected_vars <- input$d_c

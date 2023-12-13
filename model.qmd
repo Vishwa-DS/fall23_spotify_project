@@ -146,7 +146,8 @@ server <- function(input, output) {
 shinyApp(ui = ui, server = server)
 ```
 
-Data code: 
+Data code:
+
 ```{r}
 library(shiny)
 library(bslib)
@@ -190,7 +191,8 @@ recs <- get_recommendations(limit = 20, seed_artists = artist_id, seed_genres = 
 
 ```
 
-#more data code 
+#more data code
+
 ```{r}
  
 
@@ -259,12 +261,11 @@ write_csv(song_features, "all_features.csv")
 
 ```
 
-
 ```{r}
 write_csv(artist_audio, "taylor_data.csv")
 ```
 
-## Goal of measuring Popularity 
+## Goal of measuring Popularity
 
 ```{r}
 song_features  |> 
@@ -284,29 +285,29 @@ song_features  |>
   ggpairs() 
 ```
 
-The assumptions do not fit of a linear regression model 
+The assumptions do not fit of a linear regression model
 
 ```{r}
 reg_md <- lm(popularity ~ danceability + energy  +key + loudness + speechiness +	acousticness + instrumentalness + liveness + valence + tempo + duration_ms, data = song_features)
 summary(reg_md) 
 ```
- 
-incredibly low R^2 score, does not fit a linear regression model 
 
-## Explore Popularity 
+incredibly low R\^2 score, does not fit a linear regression model
+
+## Explore Popularity
+
 ```{r}
 ggplot(song_features, aes(x=popularity, bins = 25)) + geom_histogram()
 
 ```
 
+## classification for popularity
 
-## classification for popularity 
-Let's create a classification for popularity 
+Let's create a classification for popularity
 
 ```{r}
 song_features$popularity_levels <- as.factor(ifelse(song_features$popularity <=61, 'not_popular', 'popular'))
 ```
-
 
 ```{r}
 set.seed(123)
@@ -323,8 +324,8 @@ cv_c <- cv.tree(class_tree, FUN = prune.misclass)
 plot(cv_c)
 ```
 
+## Regression Tree
 
-## Regression Tree 
 ```{r}
 library(tree)
 set.seed(123)
@@ -335,7 +336,8 @@ plot(reg_tree)
 text(reg_tree)
 ```
 
-Lets try to prune the tree based off deviance 
+Lets try to prune the tree based off deviance
+
 ```{r}
 set.seed(123)
 cv_r <- cv.tree(reg_tree)
@@ -354,7 +356,6 @@ tr_opt_r
 plot(tr_opt_r)
 text(tr_opt_r)
 ```
-
 
 ### Classification Trees
 
