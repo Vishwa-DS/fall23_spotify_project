@@ -21,7 +21,7 @@ Our project will use the Spotify API and Spotify data in order to help music ana
 
 ## Required Packages
 
-The app utilizes the following packages, which can all be installed through the install.packages() function in R Studio's terminal: 
+The app utilizes the following packages, which can all be installed through the install.packages() function in R Studio's terminal:
 
 -   library(shiny)
 -   library(bslib)
@@ -36,10 +36,9 @@ Used an API to first access raw data. For app purposes, downloaded it as a csv
 
 ## Statistical Analysis Inputs, Controls, and Outputs
 
-The histogram shows the distribution of an artist's popularity. Popularity is measured between 0 and 100. By analyzing the graph, you can see the distribution of an artist's popularity, a helpful metric to learn more about. Use the number of bins slider on the left to change the number of bins to see how that impacts the histogram when viewing for clarity.
+One of the main goals of this project was to help business analysts understand an artist better. Popularity is one of the best metrics that can measure the success of an artist. To understand an artist better, the Statistical Analysis tab contains an initial histogram. The histogram shows the distribution of an artist's popularity. Popularity is measured between 0 and 100. By analyzing the graph, you can see the distribution of an artist's popularity, a helpful metric to learn more about. The user is able to use a slider to control the number of bins in the histogram. This helps when trying to adjust the bin size for viewing clarity.
 
-A regression decision tree was used as one of the statistical models to predict an artist's popularity as the quantitative response, based on a number of predictors. Use the checkbox options on the left to see how the different variables impact the prediction of popularity. The tree has been programmed to show the optimal level of branches. At each node a variable and threshold predict the next branch, eventually showing the output of popularity.
-
+A regression decision tree was used as one of the statistical models to predict an artist's popularity (as the quantitative response), based on a number of predictors. Use the checkbox options on the shiny app to see how the different variables impact the prediction of popularity. Click on the different boxes to include or not include them in the model. This is useful because you can see how different music variables impact popularity. You should read the tree from top to bottom. As you go to each branch, you can see the variable and threshold making the split, eventually getting to the answer at the bottom. At each node/level a variable and threshold predict the next branch, eventually showing the output of popularity. The variable at the top of the tree/root node is the one that offers the most contribution to making the prediction. At each split, the other variables identify a threshold for the next split, for example, valence \< .5. If the logical comparison is true, go left, if false, go right. The numeric output at the bottom of the tree shows the popularity regression prediction. The tree has been programmed to show the optimal level of branches based on the minimum deviance. What this means, is that the tree is always showing the proper amount of branches. This true is useful for any company who wants powerful algorithms to contribute to their decision making process. Being able to firsthand see how variables contribute to an artist's popularity, without the use of an entire data science team, is useful to business analysts.
 
 ## References
 
