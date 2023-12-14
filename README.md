@@ -4,7 +4,7 @@
 
 ### Purpose
 
-The name of this shiny app Spotify Artist Analysis. We worked as a team to scrap and tidy data from Spotify. The purpose of this app is to provide business executives in the music industry what makes songs popular and what features of songs impacts this.
+The name of this shiny app Spotify Artist Analysis. This project uses scraped and tidied data directly from Spotify. The purpose of this app is to provide business executives and others interested in the music industry what makes songs popular and what features of songs impacts their popularity.
 
 The use of this app does not require access to an API key. 
 The data used for this app is saved to a separate csv file.
