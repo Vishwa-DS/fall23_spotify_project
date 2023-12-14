@@ -10,7 +10,7 @@ The use of this app does not require access to an API key.
 
 ### Group members
 
-Candy Fung; CandyFW
+Candy Fung-Wu; CandyFW
 
 Mikayla White; mikaylahaven
 
