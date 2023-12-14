@@ -4,7 +4,10 @@ format: html
 editor: visual
 ---
 
-## Quarto
+## Description 
+This qmd was utilized by Mina as a part of the initial model building process. 
+
+## Model Building 
 
 UI code:
 
@@ -257,13 +260,10 @@ song_features <- artist_audio %>%
 ```
 
 ```{r}
-write_csv(song_features, "all_features.csv")
+write_csv(song_features, "all_features.csv") #write the data
 
 ```
 
-```{r}
-write_csv(artist_audio, "taylor_data.csv")
-```
 
 ## Goal of measuring Popularity
 
