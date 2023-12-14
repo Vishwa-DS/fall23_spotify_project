@@ -3,6 +3,7 @@ library(bslib)
 library(thematic)
 library(tidyverse)
 library(spotifyr)
+library(broom)
 library(corrplot)
 library(tree)
 
@@ -93,15 +94,16 @@ ui <- fluidPage(
           selectInput("artist", "Select Artist",
                       choices = artist_list,
                       selected = "Taylor Swift"),
-          varSelectInput("x", "Select Feature 1", data = song_features,
+          varSelectInput("feature", "Select Summary Feature", data = song_features,
+                         selected = "popularity"),
+          varSelectInput("x", "Select Plot Feature 1", data = song_features,
                          selected = "danceability"),
-          varSelectInput("y", "Select Feature 2", data = song_features,
+          varSelectInput("y", "Select Plot Feature 2", data = song_features,
                          selected = "energy"),
           checkboxInput("facet", "Facet by Albums?", value = TRUE),
           checkboxInput("lm", "Add OLS Line?", value = TRUE),
         ),
         mainPanel(
-          h4("Feature Summary"),
           tableOutput("average_features"),
           h4("Bivariate Feature Plot"),
           plotOutput("song_features")
@@ -140,7 +142,9 @@ ui <- fluidPage(
                       selected = "Taylor Swift"
           ), 
           sliderInput("bins", "Number of Bins?", value = 30, min = 1, max = 80), 
-          checkboxGroupInput("d_c", "Which Variables?", selected = c("danceability", "energy"), choices =c("danceability", "energy", "key", "loudness", "speechiness", "acousticness", "instrumentalness", "liveness", "valence", "tempo", "duration_ms")) 
+          checkboxGroupInput("d_c", "Which Variables?", 
+                             selected = c("danceability", "energy"), 
+                             choices = c("danceability", "energy", "key", "loudness", "speechiness", "acousticness", "instrumentalness", "liveness", "valence", "tempo", "duration_ms")) 
         ),
         mainPanel(
           textOutput("text"),
@@ -173,9 +177,9 @@ server <- function(input, output, session) {
   ### Table of Artist's Average Features
   output$average_features <- renderTable({
     artist_audio %>%
-      select(danceability, energy, loudness, speechiness, acousticness,
-             instrumentalness, liveness, valence, tempo, popularity) %>%
-      summarise(across(where(is.numeric), mean))
+      select(!!input$feature) %>%
+      summary() %>%
+      tibble("Feature Summary" = .)
   })
   ### Bivariate Plot with Selected Features
   output$song_features <- renderPlot({
@@ -273,7 +277,16 @@ server <- function(input, output, session) {
   output$text2 <- renderText({"The following plot is a regression decision tree predicting an artist's popularity as the quantitative response. Use the checkbox options on the left to see how the different variables impact the prediction of popularity. The tree has been programmed to show the optimal level of branches. At each node a variable and threshold predict the next branch, eventually showing the output of popularity."})
   
   output$popH <- renderPlot({
-    plott <- ggplot(song_features, aes(x=popularity)) + geom_histogram(bins = input$bins)
+    plott <- ggplot(song_features, aes(x=popularity)) + 
+      geom_histogram(bins = input$bins) +
+      theme_minimal() +
+      theme(
+        plot.background = element_rect(fill = "#1db954"),  # Background color
+        panel.background = element_rect(fill = "#FAF9F6"),  # Panel color
+        text = element_text(color = "#000000")  # Text color
+      ) +
+      scale_color_manual(values = c("#541DB9", "#B91D34", "#B91D82")) +
+      scale_fill_manual(values = c("#1DB92A", "#A21DB9", "#00A9FF"))
     plott
   })
   
@@ -289,7 +302,7 @@ server <- function(input, output, session) {
     formula <- as.formula(paste("popularity ~", paste(selected_vars, collapse = " + ")))
     
     #fit the regression tree
-    reg_tree <- tree(formula, data = song_features)
+    reg_tree <- tree(formula, data = artist_audio)
     
     #plot the tree
     # plot(reg_tree)
