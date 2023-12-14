@@ -1,7 +1,26 @@
-# Group Project Template
-This template is for the group projects to use as a basis for their shiny app.
+# Shiny App Project
 
-Instructions for the project are under the vignette folder and on Canvas.
+## Spotify Artist Analysis
 
-- Groups should rename the top level folder for their app and change the structure as best fits their app.
-- Be sure to delete the dummy files that are there to ensure the repo folders appear in the template.
+### Purpose
+
+The name of this shiny app Spotify Artist Analysis. We worked as a team to scrap and tidy data from Spotify. The purpose of this app is to provide business executives in the music industry what makes songs popular and what features of songs impacts this.
+
+The use of this app does not require access to an API key. 
+The data used for this app is saved to a separate csv file.
+
+### Group members
+
+Mina Choudhury; mc8168a
+
+Vishwa Bhatt; Vishwa-DS
+
+Candy Fung; CandyFW
+
+Mikayla White; mikaylahaven
+
+### License
+
+This Shiny app is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
+
+-   **License Type:** [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
