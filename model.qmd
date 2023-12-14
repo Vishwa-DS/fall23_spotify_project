@@ -1,0 +1,397 @@
+---
+title: "Model Building"
+format: html
+editor: visual
+---
+
+## Description 
+This qmd was utilized by Mina as a part of the initial model building process. 
+
+## Model Building 
+
+UI code:
+
+```{r}
+library(shiny)
+library(tidyverse)
+library(spotifyr)
+library(shinythemes)
+library(ggthemes)
+
+# Business Logic
+
+## Set API key
+
+Sys.setenv(SPOTIFY_CLIENT_ID = "5dbd67189130421ba0740e0467cc3cf8")
+Sys.setenv(SPOTIFY_CLIENT_SECRET = "b477be27a9814af4924f97c65265b8c1")
+
+access_token <- get_spotify_access_token()
+
+# artist_id <- get_artist_audio_features("the beatles") %>%
+#   group_by(artist_id) %>%
+#   summarise()
+#
+# get_album(artist_id)
+
+
+artist_audio <- get_artist_audio_features("taylor swift")
+
+artist_audio <- artist_audio %>%
+  select(danceability, energy, key, loudness, speechiness, acousticness,
+         instrumentalness, liveness, valence, tempo, album_name)
+
+#artist_audio1 <- get_artist_audio_features("bruno mars")
+
+#artist_audio1 <- artist_audio1 %>%
+#  select(danceability, energy, key, loudness, speechiness, acousticness,
+#         instrumentalness, liveness, valence, tempo, album_name)
+
+# artist_audio %>%
+#   ggplot(aes(x = danceability, y = valence)) +
+#   facet_wrap(~ album_name) +
+#   geom_point()
+
+
+process_artist_data <- function(artist) {
+  artist %>%
+    select(danceability, energy, key, loudness, speechiness, acousticness,
+           instrumentalness, liveness, valence, tempo, album_name)
+}
+
+
+# Define UI for application that draws a histogram
+ui <- fluidPage(
+  
+  # Application title
+  titlePanel("Spotify Artist Analysis"),
+  
+  #adds a theme to the entire app and changes name that appears in the browser
+  theme = shinytheme("cerulean"),
+  
+  # Sidebar with a drop-down menu of artists available
+  sidebarLayout(
+    sidebarPanel(
+      selectInput("artist", "Select Artist", choices = "taylor swift"),
+    ),
+    
+    # Show tabs for table and plot
+    mainPanel(
+      tabsetPanel(
+        tabPanel("Top Tracks Table", tableOutput("top_tracks")),
+        tabPanel("Song Features Plots",
+                 plotOutput("song_features"),
+                 plotOutput("danceability_energy_plot"),
+                 plotOutput("danceability_loudness_plot"),
+                 plotOutput(""))
+      )
+    )
+  ),
+  tags$head(
+    tags$title("My Custom Title")
+  )
+)
+# Define server logic required to draw a histogram
+server <- function(input, output) {
+  
+  output$top_tracks <- renderTable({
+    artist_id <- get_artist_audio_features({input$artist}) %>%
+      group_by(artist_id) %>%
+      summarise()
+    
+    my_df <- get_artist_top_tracks(artist_id) %>%
+      select(name, popularity, duration_ms, explicit)
+    
+    head(my_df, n = 10)
+  })
+  
+  output$song_features <- renderPlot({
+    artist_audio <- process_artist_data(get_artist_audio_features({input$artist}))
+    
+    
+    artist_audio %>%
+      ggplot(aes(x = danceability, y = valence, color = album_name, shape = album_name)) +
+      facet_wrap(~ album_name, scales = "free_y", labeller = label_wrap_gen(width = 5)) +
+      geom_point(size = .75) +
+      theme_economist(base_size = 10) +
+      theme(strip.text = element_text(size = 10))
+    
+  })
+  
+  output$danceability_energy_plot <- renderPlot({
+    artist_audio <- process_artist_data(get_artist_audio_features({input$artist}))
+    
+    
+    artist_audio %>%
+      ggplot(aes(x = danceability, y = energy, color = album_name, shape = album_name)) +
+      facet_wrap(~ album_name, scales = "free_y", labeller = label_wrap_gen(width = 5)) +
+      geom_point(size = 3) +
+      theme_economist(base_size = 10) +
+      theme(strip.text = element_text(size = 10))
+    
+  })
+  
+  output$danceability_loudness_plot <- renderPlot({
+    artist_audio <- process_artist_data(get_artist_audio_features({input$artist}))
+    
+    
+    artist_audio %>%
+      ggplot(aes(x = danceability, y = loudness, color = album_name, shape = album_name)) +
+      facet_wrap(~ album_name, scales = "free_y", labeller = label_wrap_gen(width = 5)) +
+      geom_point(size = 3) +
+      theme_economist(base_size = 10) +
+      theme(strip.text = element_text(size = 10))
+  })
+  
+  
+} # server END
+
+# Run the application
+shinyApp(ui = ui, server = server)
+```
+
+Data code:
+
+```{r}
+library(shiny)
+library(bslib)
+library(thematic)
+library(tidyverse)
+library(spotifyr)
+
+# Business Logic
+
+## Call thematic
+
+thematic_shiny(font = "auto")
+
+
+## Set API key
+
+Sys.setenv(SPOTIFY_CLIENT_ID = "fcf2b0ff3a1e4afba6aee1f18f468790")
+Sys.setenv(SPOTIFY_CLIENT_SECRET = "29c4c89369344dc89bec9cd07b151f15")
+
+access_token <- get_spotify_access_token()
+# 
+
+# Get Artist Data
+
+
+artist_audio <- get_artist_audio_features("taylor swift")
+
+artist_audio
+
+artist_id <- artist_audio %>%
+  group_by(artist_id) %>%
+  summarise()
+
+top_tracks <- get_artist_top_tracks(artist_id)
+
+top_tracks %>%
+  hoist(artists, artist = "name") -> top_tracks
+
+ 
+recs <- get_recommendations(limit = 20, seed_artists = artist_id, seed_genres = "rock")
+
+```
+
+#more data code
+
+```{r}
+ 
+
+## Set API key
+
+Sys.setenv(SPOTIFY_CLIENT_ID = "fcf2b0ff3a1e4afba6aee1f18f468790")
+Sys.setenv(SPOTIFY_CLIENT_SECRET = "29c4c89369344dc89bec9cd07b151f15")
+
+access_token <- get_spotify_access_token()
+# check write_csv
+
+# Scraping Spotify Data
+
+# ## Artists of Interest
+ artist_list <- c("Taylor Swift")
+
+## Artist Audio Features
+artist_audio <- get_artist_audio_features("taylor swift")
+
+## Artist ID
+artist_id <- artist_audio %>%
+  group_by(artist_id) %>%
+  summarise()
+
+## Pull out all track_ids in artist_audio
+song_ids <- artist_audio %>%
+  select(track_id) %>%
+  as_vector()
+
+## Get Popularity of Songs + Merge with artist_audio
+
+get_pop <- function(x) {
+  pop <- get_track(x)[c("id","popularity")]
+  pop
+  }
+
+popularity <- map(.x = song_ids, .f = get_pop) %>%
+  as_tibble() %>%
+  t() %>%
+  as_tibble() %>%
+  rename("track_id" = V1,
+         "popularity" = V2) %>%
+  mutate("track_id" = as.character(track_id),
+         "popularity" = as.numeric(popularity))
+
+artist_audio %>%
+  left_join(popularity, by = "track_id") -> artist_audio
+
+# ## Top 10 Tracks by Artist - might not be necessary since artist_audio includes popularity
+# top_tracks <- get_artist_top_tracks(artist_id) %>%
+#   hoist(artists, artist = "name")
+#
+## Recommendations ?
+#recs <- get_recommendations(limit = 20, seed_artists = artist_id, seed_genres = "rock")
+
+
+song_features <- artist_audio %>%
+  select(danceability, energy, key, loudness, mode, speechiness, acousticness,
+         instrumentalness, liveness, valence, tempo, duration_ms, explicit,
+         track_name, album_name, key_name, mode_name, key_mode, popularity)
+
+```
+
+```{r}
+write_csv(song_features, "all_features.csv") #write the data
+
+```
+
+
+## Goal of measuring Popularity
+
+```{r}
+song_features  |> 
+ # as.data.frame() |>              
+  select(popularity, danceability, energy, key, loudness, speechiness, 	acousticness, instrumentalness, liveness, valence, tempo, duration_ms ) |>                 # select the variables
+  as.matrix() |>                  
+  cor()    |> 
+  round(3)# the correlation matrix
+
+```
+
+```{r}
+library(GGally)
+song_features  |> 
+ # as.data.frame() |>              
+  select(popularity, danceability, energy, key, loudness, speechiness, 	acousticness, instrumentalness, liveness, valence, tempo, duration_ms ) |>  
+  ggpairs() 
+```
+
+The assumptions do not fit of a linear regression model
+
+```{r}
+reg_md <- lm(popularity ~ danceability + energy  +key + loudness + speechiness +	acousticness + instrumentalness + liveness + valence + tempo + duration_ms, data = song_features)
+summary(reg_md) 
+```
+
+incredibly low R\^2 score, does not fit a linear regression model
+
+## Explore Popularity
+
+```{r}
+ggplot(song_features, aes(x=popularity, bins = 25)) + geom_histogram()
+
+```
+
+## classification for popularity
+
+Let's create a classification for popularity
+
+```{r}
+song_features$popularity_levels <- as.factor(ifelse(song_features$popularity <=61, 'not_popular', 'popular'))
+```
+
+```{r}
+set.seed(123)
+class_tree <- tree(popularity_levels ~ danceability + energy  +key + loudness + speechiness +	acousticness + instrumentalness + liveness + valence + tempo + duration_ms, data = song_features)
+reg_tree
+plot(class_tree)
+text(class_tree)
+```
+
+```{r}
+set.seed(123)
+cv_c <- cv.tree(class_tree, FUN = prune.misclass)
+ 
+plot(cv_c)
+```
+
+## Regression Tree
+
+```{r}
+library(tree)
+set.seed(123)
+
+reg_tree <- tree(popularity ~ danceability + energy  +key + loudness + speechiness +	acousticness + instrumentalness + liveness + valence + tempo + duration_ms, data = song_features)
+reg_tree
+plot(reg_tree)
+text(reg_tree)
+```
+
+Lets try to prune the tree based off deviance
+
+```{r}
+set.seed(123)
+cv_r <- cv.tree(reg_tree)
+cv_r
+print(which.min(cv_r$dev))
+
+tr_opt_r <- prune.tree(reg_tree, best = 5)
+plot(cv_r)
+```
+
+```{r}
+set.seed(123)
+tr_opt_r <- prune.tree(reg_tree, best = 5)
+summary(tr_opt_r)
+tr_opt_r
+plot(tr_opt_r)
+text(tr_opt_r)
+```
+
+### Classification Trees
+
+```{r,echo=FALSE}
+library(tree)
+set.seed(123)
+tr <- tree(as.factor(key_mode) ~ danceability + energy + loudness + speechiness + acousticness + instrumentalness + liveness + valence + tempo, data = artist_audio)
+plot(tr)
+text(tr)
+```
+
+```{r}
+set.seed(123)
+cv <- cv.tree(tr)
+ 
+plot(cv)
+```
+
+```{r}
+set.seed(123)
+tr_opt <- prune.tree(tr, best = 6)
+summary(tr_opt)
+plot(tr_opt)
+text(tr_opt)
+```
+
+```{r}
+set.seed(123)
+cv_m <- cv.tree(tr, FUN = prune.misclass)
+plot(cv_m)
+```
+
+```{r}
+set.seed(123)
+tr_opt <- prune.tree(tr, best = 12)
+summary(tr_opt)
+plot(tr_opt)
+text(tr_opt)
+```

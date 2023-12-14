@@ -1,0 +1,75 @@
+---
+title: DATA-413/613 Vignette
+author: Vishwa Bhatt, Mina Choudhury, Candy Fung, Mikayla White
+number-sections: true
+toc: false
+code-line-numbers: true
+code-overflow: wrap
+code-link: true
+format:
+  html:
+    toc-depth: 2
+    embed-resources: true
+
+params:
+  solutions: true
+---
+
+## Use Case
+
+Our project will use the Spotify API and Spotify data in order to help music analysts and businesses explore the music data of a given artist. With millions of listeners all over the world and the rise of digital streaming, finding ways to understand what makes songs and artists popular is highly beneficial to any artist or major label. We will be using specific artists' data to find trends in what makes their music popular, allowing for analysts to make business decisions based on those results.
+
+## Required Packages
+
+The app utilizes the following packages, which can all be installed through the install.packages() function in R Studio's terminal:
+
+-   library(shiny)
+-   library(bslib)
+-   library(thematic)
+-   library(tidyverse)
+-   library(spotifyr)
+-   library(tree)
+
+## Data Source and Structure
+
+The data used for this app was sourced from the Spotify Web API \[https://developer.spotify.com/\] and pulled with tools from the spotifyr package. The package contains several functions to simplify scraping the API, but in particular, we focused on functions to obtain metadata of interest to our analysis, such as get_artist_audio_features() and get_track().
+
+From get_artist_audio_features(), we can obtain data on all of an artist's songs, including their name, album, and various song features. This function however did not include the 'popularity' variable, which was a vital part of the analysis. Instead, we obtained popularity from the get_track() function and merged it with our existing data. Given the time it takes for an API pull request to be completed and the request limit Spotify allows, we focused on scraping data on only one artist, Taylor Swift.
+
+The data set was cleaned to remove variables that would not be useful to our analysis, such as URLs for the songs or album covers, IDs for each track, album, and artist, and nested variables with repeat data. Our resulting data set consists of 530 rows for each of Taylor Swift's songs, and 19 variables, including track name, album, popularity, and various song features calculated by Spotify's algorithm (song danceability, energy, and loudness to name a few).
+
+## EDA Inputs, Controls, and Outputs
+
+### Artist Track
+
+The artist track tab allows users to get an overview of the artist's songs. From the inputs, the user can select the artist, a feature to sort the songs by, whether they want the top songs or not, and the number of tracks they want to view, with a limit of 50 to avoid lag on the app.
+
+The output is a track list sorted by the selected feature, with 'popularity' selected and 'Top Songs?' checked as default to show which are the artist's most popular songs. The user can see the track name, its popularity, duration in milliseconds, whether it is explicit or not, and the album it came from.
+
+Users interested in finding Taylor Swift's least popular songs can uncheck 'Top Songs?', while users interested in finding her most danceable, her happiest, (measured by valence) or her longest song can toggle with the 'Select Sorting Song Feature' drop-down. The track list allows users to quickly get an overview of Taylor's songs and a quick glance at what songs are her best or worst.
+
+### Song Feature Analysis
+
+The Song Feature Analysis tab allows users to do basic exploratory analysis on the variables in the dataset. Users will select an artist and a specific feature to get a summary of the chosen variable. For example, the user can select popularity and see that average popularity of Taylor Swift's songs is around 64 or select instrumentalness to see that even the maximum instrumentalness of her songs is very low, which makes sense as Taylor Swift's songs majorly focus on her vocals and lyrics.
+
+Next, the user can select two numeric song features for a bivariate scatterplot to see how they are related to each other. The user can choose to see the plot faceted by albums to compare Taylor's songs throughout her discography or uncheck the box to see trends in all her songs. An OLS line can be added as well.
+
+As default, the app will compare the danceability and energy of each of Taylor's albums, with the OLS line making it more visually clear that these two variables seem to not be significantly related. Further analysis in later tabs will delve more deeply into these correlations.
+
+For the non-numeric variables in our data like 'explicit', 'key_name', and 'mode_name', the plot produces a boxplot when paired with a numeric variable, and a jitterplot if both variables are non-numeric. For example, with 'explicit' and 'valence' selected, the resulting boxplot shows that explicit songs tend to have lower valence and are therefore sadder or less cheerful than non-explicit ones.
+
+## Statistical Analysis Inputs, Controls, and Outputs
+
+The feature correlations tab allows the user to perform some statistical analysis of the numerical variables in this data. First, the side panel allows the user to choose, from the artist of their choice, an X and Y variable to build a linear model representing the effect of the explanatory variable on the target Y. It is important to note here that the assumptions for a linear regression have not necessarily been met and validated between each of these variables, and the user must utilize this function of the app with caution. As a reference, this tab also features a correlation matrix of all the numerical variables, helping the user to understand which relationships are most highly correlated and warrant further statistical examination. From a business perspective, this will be helpful to the user in understanding the song features of the artist of their choice. If they are looking to understand the artists' popularity and how their music resonates most with audiences, they can do so by understanding how features such as valence impact the duration of a song, for example, or how likely acoustic songs are to be energetic and upbeat.
+
+One of the main goals of this project was to help business analysts understand an artist better. Popularity is one of the best metrics that can measure the success of an artist. To understand an artist better, the Statistical Analysis tab contains an initial histogram. The histogram shows the distribution of an artist's popularity. Popularity is measured between 0 and 100. By analyzing the graph, you can see the distribution of an artist's popularity, a helpful metric to learn more about. The user is able to use a slider to control the number of bins in the histogram. This helps when trying to adjust the bin size for viewing clarity.
+
+A regression decision tree was used as one of the statistical models to predict an artist's popularity (as the quantitative response), based on a number of predictors. Use the checkbox options on the shiny app to see how the different variables impact the prediction of popularity. Click on the different boxes to include or not include them in the model. This is useful because you can see how different music variables impact popularity. You should read the tree from top to bottom. As you go to each branch, you can see the variable and threshold making the split, eventually getting to the answer at the bottom. At each node/level a variable and threshold predict the next branch, eventually showing the output of popularity. The variable at the top of the tree/root node is the one that offers the most contribution to making the prediction. At each split, the other variables identify a threshold for the next split, for example, valence \< .5. If the logical comparison is true, go left, if false, go right. The numeric output at the bottom of the tree shows the popularity regression prediction. The tree has been programmed to show the optimal level of branches based on the minimum deviance. What this means, is that the tree is always showing the proper amount of branches. This true is useful for any company who wants powerful algorithms to contribute to their decision making process. Being able to firsthand see how variables contribute to an artist's popularity, without the use of an entire data science team, is useful to business analysts.
+
+## References
+
+Potila, Tero."Music Analytics: How Data Is Transforming the Music Industry." Hypebot, 1 June 2023. www.hypebot.com/hypebot/2023/06/music-analytics-how-data-is-transforming-the-music-industry.html.
+
+Sciandra, Mariangela and Irene Carola Spera. "A Model-Based Approach to Spotify Data Analysis." PubMed Central. 10 August 2020. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9042099/
+
+Chryssanthacopoulos, James. "Advanced Music Analytics using Machine Learning." Medium, 3 December 2020. https://towardsdatascience.com/advanced-music-analytics-using-machine-learning-f344e4795bbc
