@@ -10,13 +10,13 @@ The use of this app does not require access to an API key.
 
 ### Group members
 
-Mina Choudhury; mc8168a
-
-Vishwa Bhatt; Vishwa-DS
-
 Candy Fung; CandyFW
 
 Mikayla White; mikaylahaven
+
+Mina Choudhury; mc8168a
+
+Vishwa Bhatt; Vishwa-DS
 
 ### License
 
